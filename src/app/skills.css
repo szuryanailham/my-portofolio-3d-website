@@ -1,0 +1,70 @@
+.skills {
+  position: relative;
+  overflow: clip;
+  background: #0a0a0a;
+  color: white;
+  padding-block: clamp(64px, 8vw, 116px);
+}
+
+.skills-banner {
+  --travel: 0%;
+  font: 400 clamp(64px, 10.42vw, 180px)/1 Anton, Impact, sans-serif;
+  white-space: nowrap;
+}
+
+.skills-banner div {
+  display: flex;
+  width: max-content;
+}
+
+.skills-banner span {
+  padding-right: .25em;
+}
+
+.skills-banner div:last-child {
+  color: #ff9500;
+  -webkit-text-stroke: clamp(1px, .14vw, 2px) #ff9500;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skills-banner div:first-child {
+    transform: translateX(calc(-1 * var(--travel)));
+  }
+
+  .skills-banner div:last-child {
+    transform: translateX(calc(var(--travel) - 50%));
+  }
+}
+
+.skills dl {
+  width: min(88%, 1104px);
+  margin: clamp(44px, 5vw, 72px) auto 0;
+  display: grid;
+  gap: 28px 40px;
+}
+
+.skills dl > div {
+  border-top: 1px solid #555;
+  padding-top: 16px;
+}
+
+.skills dl > div:first-child { border-color: #ff9500; }
+.skills dt { font-weight: 700; }
+
+.skills dd {
+  margin-top: 8px;
+  color: #bbb;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+@media (min-width: 600px) {
+  .skills dl { grid-template-columns: repeat(2, 1fr); }
+  .skills dl > div:nth-child(2) { border-color: #ff9500; }
+}
+
+@media (min-width: 960px) {
+  .skills dl { grid-template-columns: repeat(3, 1fr); row-gap: 40px; }
+  .skills dl > div:nth-child(3) { border-color: #ff9500; }
+}

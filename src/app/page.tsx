@@ -1,69 +1,97 @@
+import Contact from "./contact";
+import Skills from "./skills";
+import { existsSync } from "node:fs";
+import Work from "./work";
+import Journey from "./journey";
+import About from "./about";
 import Image from "next/image";
+import HeroLayers from "./hero-layers";
+import LoadingCurtain from "./loading-curtain";
 
 export default function Home() {
+  const hasCV = existsSync("public/cv.pdf");
+  const downloadLabel = (
+    <>
+      Download CV
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+        <path d="M8 1v10m-4-4 4 4 4-4M2 11v3h12v-3" />
+      </svg>
+    </>
+  );
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <LoadingCurtain>
+      <header>
+        <nav className="navbar" aria-label="Main">
+          <a className="brand" href="#">ILHAM SURYANA</a>
+          <div className="nav-links">
+            <a href="#story">Story</a>
+            <a href="#journey">Journey</a>
+            <a href="#work">Work</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </nav>
+      </header>
+      <main>
+        <section className="hero">
+          <div className="hero-background">
             <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              src="/assets/background-hero.png"
+              alt=""
+              fill
+              sizes="100vw"
+              loading="eager"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          </div>
+          <div className="hero-copy">
+            <h1>
+              I design<br />
+              what you<br />
+              see.<br />
+              I <span className="text-[#ff9500]">build</span> what<br />
+              you don&apos;t.
+            </h1>
+            <p>
+              Web designer and fullstack developer based in Yogyakarta. I build
+              with React and Next.js up front, Go and Java behind.
+            </p>
+            <div className="hero-actions">
+              <a href="#work">
+                Visit Work
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                  <path d="M2 8h12m-5-5 5 5-5 5" />
+                </svg>
+              </a>
+              {hasCV ? (
+                <a href="/cv.pdf" download="Ilham-Suryana-CV.pdf">{downloadLabel}</a>
+              ) : (
+                <button disabled title="CV not available yet">{downloadLabel}</button>
+              )}
+            </div>
+          </div>
+          <HeroLayers>
+            <svg
+              viewBox="0 0 340 286"
+              role="img"
+              aria-label="A web page layout in black, white and orange"
+              fill="#0a0a0a"
+            >
+              <rect width="340" height="286" fill="white" />
+              <path d="M28 28h56v6H28z M216 28h96v6h-96z" />
+              <text x="28" y="124" fontFamily="Anton" fontSize="64">Aa</text>
+              <path d="M114 70h198v6H114z M114 88h149v6H114z" />
+              <rect x="114" y="106" width="99" height="20" fill="#ff9500" />
+              <rect x="28" y="162" width="87" height="96" />
+              <rect x="225" y="162" width="87" height="96" fill="#ebebeb" />
+            </svg>
+          </HeroLayers>
+        </section>
+        <About />
+        <Journey />
+        <Work />
+        <Skills />
+        <Contact />
       </main>
-    </div>
+    </LoadingCurtain>
   );
 }

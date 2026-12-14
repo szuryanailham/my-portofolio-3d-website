@@ -1,0 +1,110 @@
+.finale {
+  --header: 0px;
+  position: relative;
+  background: #0a0a0a;
+  color: #0a0a0a;
+}
+
+@media (min-width: 800px) {
+  .finale { --header: var(--nav-height); }
+}
+
+/* Land on the fully revealed panel when navigating from the header. */
+#contact {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: calc(100svh - var(--header));
+  scroll-margin-top: var(--header);
+  pointer-events: none;
+}
+
+.contact-reveal {
+  position: relative;
+  min-height: calc(100svh - var(--header));
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: white;
+}
+
+.contact-content {
+  align-self: center;
+  text-align: center;
+  padding: 64px 5%;
+}
+
+.contact-content h2, .contact-panel::before {
+  font: 400 min(16vw, 16svh, 150px)/.92 Anton, Impact, sans-serif;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: clamp(36px, 6svh, 56px);
+}
+
+.contact-links a {
+  display: grid;
+  place-items: center;
+  padding: 16px clamp(14px, 2.2vw, 32px);
+  border: 2px solid;
+  font-size: clamp(14px, 1.1vw, 16px);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.contact-links a:first-child {
+  background: #ff9500;
+  border-color: #ff9500;
+}
+
+.contact-links a:is(:hover, :focus-visible) {
+  background: #0a0a0a;
+  border-color: #0a0a0a;
+  color: white;
+}
+
+.finale footer { border-top: 1px solid; }
+.finale footer div {
+  width: min(88%, 1200px);
+  margin: auto;
+  min-height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.finale footer a { padding-block: 14px; font-weight: 600; }
+.finale footer a:hover { text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .contact-links { flex-direction: column; max-width: 340px; margin-inline: auto; }
+  .finale footer div { display: grid; grid-template-columns: 1fr auto; padding-block: 18px; }
+  .finale footer span { grid-column: 1; font-size: 12px; }
+  .finale footer a { grid-column: 2; grid-row: 1 / 3; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 600px) {
+  .finale { height: calc(175svh - var(--header)); }
+  .contact-panel {
+    position: sticky;
+    top: var(--header);
+  }
+
+  .contact-panel::before {
+    content: "Let’s build it.";
+    position: absolute;
+    top: 28%;
+    width: 100%;
+    text-align: center;
+    color: #555;
+    opacity: var(--intro-opacity, 1);
+  }
+
+  .contact-reveal:not(:focus-within) {
+    clip-path: circle(var(--radius, 12%) at 50% 100%);
+  }
+}
