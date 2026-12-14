@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+import aboutImage from "../../public/assets/about.png";
 import "./about.css";
 
 const intro = "Hi, I'm Ilham. Every website has two sides: the one people see, and the one that keeps it running.";
@@ -55,10 +56,8 @@ export default function About() {
           ))}
         </h2>
         <Image
-          src="/assets/about.png"
-          alt="Ilham standing in front of an orange and black mural"
-          width={2240}
-          height={960}
+          src={aboutImage}
+          alt="Ilham crouching in front of an orange and black mural"
           sizes="(min-width: 1440px) 1200px, (min-width: 800px) 84vw, 88vw"
           loading="eager"
         />
