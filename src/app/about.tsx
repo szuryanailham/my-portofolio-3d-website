@@ -62,8 +62,8 @@ export default function About() {
           loading="eager"
         />
         <div className="about-details">
-          <p>On the front, I build responsive interfaces with React, Next.js, Vue and Tailwind CSS, from landing pages to full products.</p>
-          <p>On the back, I design REST and gRPC services, database schemas and microservices with Go, Java Spring Boot and Node.js.</p>
+          <p>I am a Web Designer and Fullstack Developer with 3 years of experience in building modern, visually engaging, and user-focused websites. I specialize in landing page design and development, focusing on creating intuitive interfaces, strong visual hierarchy, responsive layouts, and interactive user experiences.</p>
+          <p>My technical expertise includes React.js, Next.js, GSAP, Three.js, and Tailwind CSS for frontend development, as well as Laravel, FastAPI, and Spring Boot for backend development. With experience in both software engineering and freelance web projects, I combine creative design thinking with solid technical skills to deliver websites that not only look great but also provide meaningful experiences for users and support business goals.</p>
         </div>
       </div>
     </section>
