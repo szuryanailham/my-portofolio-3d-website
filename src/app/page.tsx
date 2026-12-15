@@ -9,7 +9,8 @@ import HeroLayers from "./hero-layers";
 import LoadingCurtain from "./loading-curtain";
 
 export default function Home() {
-  const hasCV = existsSync("public/cv.pdf");
+  const cvFile = "CV-Ilham-Suryana-Fullstack-Developer-7.pdf";
+  const hasCV = existsSync(`public/${cvFile}`);
   const downloadLabel = (
     <>
       Download CV
@@ -63,7 +64,7 @@ export default function Home() {
                 </svg>
               </a>
               {hasCV ? (
-                <a href="/cv.pdf" download="Ilham-Suryana-CV.pdf">{downloadLabel}</a>
+                <a href={`/${cvFile}`} download={cvFile}>{downloadLabel}</a>
               ) : (
                 <button disabled title="CV not available yet">{downloadLabel}</button>
               )}
