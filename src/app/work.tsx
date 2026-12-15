@@ -4,17 +4,15 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import artoku from "../../public/assets/porto/artoku-project.png";
 import cahaya from "../../public/assets/porto/cahaya-waskitha.png";
+import kantorku from "../../public/assets/porto/kantorku.png";
 import pixelCraft from "../../public/assets/porto/agency-creative.png";
-import fallback from "../../public/assets/porto/porto-image-1.png";
 import "./work.css";
 
 const projects = [
-  [artoku, "Founder and software engineer", "Artoku", "My own personal finance assistant: transactions, cash flow, spending and savings analytics. Java 21, Spring Boot, PostgreSQL, Next.js, Docker."],
-  [pixelCraft, "Creative studio", "PixelCraft", "A landing page for a creative studio that helps brands stand out."],
-  [fallback, "client companies", "Multi-tenant HR SaaS", "Task management and employee exit interviews on Go microservices."],
-  [fallback, "Ruang Edit", "Learning management system", "An LMS for Ruang Edit’s editing classes. Next.js, Tailwind CSS, Laravel."],
-  [cahaya, "CV Cahaya Waskitha", "Websites and CMS", "SEO-friendly, responsive sites for CV Cahaya Waskitha clients. WordPress, Laravel, Next.js."],
-  [fallback, "PT Wesclic Neoteach", "SUMU Dashboard and Zendo", "An internal dashboard and a WhatsApp-based motorcycle taxi platform."],
+  [artoku, "Founder and software engineer", "Artoku", "My own personal finance assistant: transactions, cash flow, spending and savings analytics. Java 21, Spring Boot, PostgreSQL, Next.js, Docker.", "https://www.myartoku.com/"],
+  [pixelCraft, "Creative studio", "PixelCraft", "A landing page for a creative studio that helps brands stand out.", "https://landing-page-creative-agency.vercel.app/"],
+  [kantorku, "client companies", "Multi-tenant HR SaaS", "Task management and employee exit interviews on Go microservices.", "https://kantorku.id/"],
+  [cahaya, "CV Cahaya Waskitha", "Websites and CMS", "SEO-friendly, responsive sites for CV Cahaya Waskitha clients. WordPress, Laravel, Next.js.", "https://www.cahayawaskithajogja.com/"],
 ] as const;
 
 const last = projects.length - 1;
@@ -87,14 +85,16 @@ export default function Work() {
           </div>
         </div>
         <div className="projects">
-          {projects.map(([image, subtitle, title, description]) => (
+          {projects.map(([image, subtitle, title, description, url]) => (
             <article key={title}>
-              <Image
-                src={image}
-                alt=""
-                sizes="(min-width: 800px) 40vw, 74vw"
-                loading="eager"
-              />
+              <a href={url} target="_blank" rel="noopener noreferrer">
+                <Image
+                  src={image}
+                  alt={`Visit ${title} at ${new URL(url).hostname} (opens in a new tab)`}
+                  sizes="(min-width: 800px) 40vw, 74vw"
+                  loading="eager"
+                />
+              </a>
               <div className="work-static">
                 <h3>{title}</h3>
                 <p>{subtitle}</p>

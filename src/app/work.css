@@ -42,6 +42,8 @@
   margin-top: 36px;
 }
 
+.projects a { display: block; }
+
 .projects img {
   height: auto;
   width: 100%;
@@ -96,7 +98,7 @@
     transform-origin: 50% 418%;
   }
 
-  .projects img { transform: scale(var(--scale, 1)); }
+  .projects a { transform: scale(var(--scale, 1)); }
   .work-static { display: none; }
 
   .work-caption {
