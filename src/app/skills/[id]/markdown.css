@@ -1,0 +1,40 @@
+.skill-markdown {
+  color: #dedede;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.skill-markdown > * + * { margin-top: 1rem; }
+.skill-markdown :is(h1, h2, h3, h4) {
+  color: white;
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.skill-markdown h1 { font-size: clamp(1.5rem, 4vw, 2.25rem); }
+.skill-markdown h2 {
+  margin-top: 2.5rem;
+  border-top: 1px solid #383838;
+  padding-top: 1.5rem;
+  color: #ffab36;
+  font-size: 1.4rem;
+}
+.skill-markdown h3 { margin-top: 2rem; font-size: 1.2rem; }
+.skill-markdown p { white-space: pre-line; }
+.skill-markdown ul { list-style: disc; }
+.skill-markdown ol { list-style: decimal; }
+.skill-markdown :is(ul, ol) { padding-left: 1.5rem; }
+.skill-markdown li::marker { color: #ff9500; }
+.skill-markdown a { color: #ffab36; text-decoration: underline; }
+.skill-markdown pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border-radius: .5rem;
+  background: #090909;
+  font-size: .875rem;
+}
+.skill-markdown :not(pre) > code {
+  background: #292929;
+  border-radius: .25rem;
+  padding: .1em .3em;
+}
